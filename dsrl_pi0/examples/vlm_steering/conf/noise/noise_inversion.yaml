@@ -1,0 +1,7 @@
+# Synthesize a per-step delta chunk along the unit direction, run ``infer_inverted_noise``,
+# then ``infer`` with that noise. See ``noise_steering/steering_inversion``.
+mode: noise_inversion
+num_steps: 10
+action_scale: 1.0
+horizon: 50
+noise_dim: 32

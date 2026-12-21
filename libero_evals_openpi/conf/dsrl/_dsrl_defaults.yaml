@@ -1,0 +1,16 @@
+# Merged into dsrl experiment confs (see run_dsrl_vlm_steering.py).
+dsrl:
+  # FRS cold-start: >=10 trials; after 10, stop if any success else until first success (max 20).
+  steering_min_trials: 10
+  steering_max_trials: 20
+  phase1_omit_failures_from_rl_buffer: false
+  query_freq: 10
+  resize_image: 84
+  batch_size: 16
+  delay: 10
+  start_online_updates: 1000
+  max_steps: 600000
+  # RL only (no DSBC, no critic warmup).
+  dsbc_steps: 0
+  critic_warmup_steps: 0
+  bc_weight: 0.0

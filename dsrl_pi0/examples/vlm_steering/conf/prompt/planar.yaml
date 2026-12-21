@@ -1,0 +1,7 @@
+# Planar (left/right/closer/farther booleans) prompt — see ``vlm_client/prompts/planar.py``.
+# The ``response_type`` here MUST match the constant emitted by that module so
+# ``parse_vlm_steering_envelope`` selects the right branch.
+name: planar
+response_type: planar_direction_packaged
+steer_scale: 0.5
+invert_vlm_steering: false

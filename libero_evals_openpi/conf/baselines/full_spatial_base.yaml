@@ -1,0 +1,11 @@
+# Spatial / Object / Goal use the π₀.₅ checkpoint trained only on LIBERO-90.
+# Set OPENPI_CHECKPOINT_OVERRIDE_LIBERO_90_ONLY_EXPERT to that checkpoint directory.
+type: base
+base_policy: libero_90_only_expert
+expert_policy: null
+chunk_steps: 10
+num_trials_per_task: 50
+prefix: full_spatial_base
+task_conf:
+  libero_spatial:
+    task_ids: null

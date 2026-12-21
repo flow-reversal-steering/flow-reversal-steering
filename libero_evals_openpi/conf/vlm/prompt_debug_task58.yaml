@@ -1,0 +1,24 @@
+# Prompt-debug: libero_90 task 58, dump every VLM prompt + JSON response.
+# Opens OpenCV/Xserv live view (headless=false). Set DISPLAY=:0 for Xserv.
+#
+#   export OPENPI_ROOT=/path/to/openpi GEMINI_API_KEY=... DISPLAY=:0
+#   bash libero_evals_openpi/scripts/run_prompt_debug_task58.sh gemini
+#
+# Outputs under outputs/debug_vlm/<session>/prompts/*.txt|.json and annotated PNGs.
+type: vlm_eval
+debug: true
+headless: false
+base_policy: libero_90_expert
+expert_policy: null
+chunk_steps: 10
+prefix: vlm_prompt_debug_task58_gemini
+task_conf:
+  libero_90:
+    task_ids: [58]
+vlm:
+  model_preset: gemini_er2
+  dump_prompts: true
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10

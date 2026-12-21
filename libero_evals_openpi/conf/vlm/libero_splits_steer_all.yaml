@@ -1,0 +1,19 @@
+# VLM + FRS steering on LIBERO-10 / spatial / goal / object (all tasks per suite).
+# Cross-split: pi05_droid_libero (libero-90 expert) with transfer prompt.
+type: vlm_eval
+base_policy: libero_90_expert
+expert_policy: null
+chunk_steps: 10
+prefix: libero_splits_vlm
+task_conf:
+  libero_10:
+    task_ids: null
+  libero_spatial:
+    task_ids: null
+  libero_goal:
+    task_ids: null
+  libero_object:
+    task_ids: null
+vlm:
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  chunk_steps: 10

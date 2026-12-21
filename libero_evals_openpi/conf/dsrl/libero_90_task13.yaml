@@ -1,0 +1,29 @@
+# DSRL + FRS cold-start: pi05_libero on libero_90 task 13.
+# Cross-split: trained on libero-not-90, evaluated on libero_90.
+#
+#   uv run python libero_evals_openpi/launcher/run_dsrl_vlm_steering.py \
+#     --conf libero_evals_openpi/conf/dsrl/libero_90_task13.yaml
+type: dsrl_vlm
+base_policy: libero_not_90_expert
+expert_policy: null
+seed: 42
+chunk_steps: 10
+prefix: dsrl_libero90_t13
+task_conf:
+  libero_90:
+    task_ids: [13]
+vlm:
+  prompt_settings: andy_prompt_hint_action_amount
+  chunk_steps: 10
+  save_steering_traj: true
+dsrl:
+  steering_min_trials: 10
+  steering_max_trials: 20
+  query_freq: 10
+  start_online_updates: 1000
+  max_steps: 600000
+  dsbc_steps: 0
+  critic_warmup_steps: 0
+  bc_weight: 0.0
+  wandb_project: dsrl_frs_libero90
+  exp_dir: logs_dsrl_frs_libero90

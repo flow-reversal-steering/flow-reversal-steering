@@ -1,0 +1,11 @@
+# Google Gemini (Vertex AI or AI Studio).
+# ``vlm_client/gemini_direction_query.py`` (via ``gemini_http``) consumes these fields.
+# Auth is via env vars (GOOGLE_CLOUD_PROJECT + ADC, or GEMINI_API_KEY / GOOGLE_API_KEY).
+backend: gemini
+model: gemini-2.5-flash
+timeout_s: 120.0
+thinking_budget: 1024
+max_output_tokens: 2048
+temperature: 0.6
+top_p: 0.95
+top_k: 40

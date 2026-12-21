@@ -1,0 +1,28 @@
+# Zero-shot VLM + FRS on paper DSRL easy 15-task LIBERO-90 split.
+# Cosmos3-Nano Reasoner via OpenAI-compatible vLLM (not Cosmos-Reason2).
+#
+# 2-GPU: GPU 1 = vLLM reasoner, GPU 0 = policy.
+# Terminal A:
+#   bash libero_evals_openpi/scripts/serve_vlm_vllm.sh cosmos3
+#
+# Terminal B:
+#   CUDA_VISIBLE_DEVICES=0 VLM_BACKEND=cosmos3 \
+#     bash libero_evals_openpi/scripts/run_easy_15_zeroshot_base_and_steer.sh
+#
+# Task IDs: 13, 31, 35, 41, 43, 44, 49, 52, 69, 73, 74, 75, 78, 79, 81
+type: vlm_eval
+base_policy: libero_90_expert
+expert_policy: null
+chunk_steps: 10
+num_trials_per_task: 20
+prefix: pi05_easy15_vlm_steer_cosmos3
+task_conf:
+  libero_90:
+    task_ids: [13, 31, 35, 41, 43, 44, 49, 52, 69, 73, 74, 75, 78, 79, 81]
+vlm:
+  model_preset: cosmos3
+  openai_base_url: http://127.0.0.1:8000/v1
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10

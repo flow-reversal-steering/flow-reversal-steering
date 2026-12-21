@@ -1,0 +1,17 @@
+{
+    "libero_90_expert": {
+        "model_family": "pi05_libero",
+        "pretrained_checkpoint": "gs://openpi-assets/checkpoints/pi05_libero",
+        "flip_horizontally": true
+    },
+    "libero_not_90_expert": {
+        "model_family": "pi05_libero",
+        "pretrained_checkpoint": "gs://openpi-assets/checkpoints/pi05_libero",
+        "flip_horizontally": true
+    },
+    "libero_90_only_expert": {
+        "model_family": "pi05_droid_libero_fullfinetune",
+        "pretrained_checkpoint": "checkpoints/pi05_libero/libero_90_only",
+        "flip_horizontally": false
+    }
+}

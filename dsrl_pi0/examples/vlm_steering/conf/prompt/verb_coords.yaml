@@ -1,0 +1,5 @@
+# Legacy name: same prompt as ``verb_coords_one_stage``. See ``vlm_client/prompts/verb_coords.py``.
+name: verb_coords
+response_type: planar_direction_packaged
+steer_scale: 0.5
+invert_vlm_steering: false

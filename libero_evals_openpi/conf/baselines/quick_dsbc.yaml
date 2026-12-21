@@ -1,0 +1,32 @@
+# Quick DSBC: collect 50 FRS rollouts, train the noise policy, skip RL.
+type: dsrl_vlm
+base_policy: libero_90_expert
+expert_policy: null
+seed: 42
+chunk_steps: 10
+prefix: quick_dsbc
+task_conf:
+  libero_90:
+    task_ids: [13, 31, 35, 52]
+vlm:
+  model_preset: gemini_er2
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10
+  save_steering_traj: true
+dsrl:
+  steering_min_trials: 50
+  steering_max_trials: 50
+  query_freq: 10
+  resize_image: 84
+  batch_size: 128
+  max_steps: 12500
+  dsbc_steps: 12500
+  critic_warmup_steps: 0
+  bc_weight: 0.0
+  phase12_eval_interval: 12500
+  eval_episodes: 50
+  clip: 5.0
+  wandb_project: frs_quick_dsbc
+  exp_dir: logs_quick_dsbc

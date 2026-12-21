@@ -1,0 +1,55 @@
+# Non-interactive (displayed) LIBERO harness; consumed by ``scripts/displayed_steering_libero.run``.
+entry: displayed_steering_libero
+
+# Episode shape
+camera_resolution: 256
+wait_steps: 20
+vlm_steps: 400
+max_steps: 400
+# Rollout schedule: always run at least ``min_episodes`` full attempts; after that, stop on the
+# first success, or after ``max_episodes`` attempts. Legacy: ``script.num_runs=N`` still overrides
+# the rollout cap when set (takes precedence over ``max_episodes``).
+min_episodes: 10
+max_episodes: 100
+vlm_only: false
+
+# Phase scheduling
+checkpoint_query_freq: 5
+post_policy_steps_per_infer: 5
+# ``-1`` (default): every VLM-phase refill calls the VLM. If ``> 0``, on refills where
+# ``global_step % regularize == 0`` the chunk is filled from Pi0 base (no VLM call) instead.
+regularize: -1
+
+# Post-policy phase
+post_policy: checkpoint  # checkpoint | zero | dummy | random | fixed | repeat_last_vlm
+random_scale: 0.05       # only used when post_policy=random
+fixed_action_csv: ""    # only used when post_policy=fixed
+checkpoint_config: ${policy.openpi_config}
+checkpoint_dir: gs://openpi-assets/checkpoints/pi05_libero
+# Remote policy server endpoint (Pi0 runs in openpi env, client stays in env_libero).
+policy_host: localhost
+policy_port: 8000
+
+# Display
+# ``render``: OpenCV window when available (else rolling PNG fallback). ``headless``: no preview I/O;
+# after the rollouts, saves one GIF under ``results_dir`` for the first two runs: one frame per env
+# step (short delay), with a long pause on each annotated VLM steering frame.
+backend: render
+preview_png: ""
+eef_plot_out: ""
+eef_plot_arrow_scale: 0.025
+# Depth plumb on the VLM image: non-empty list draws (MuJoCo when sim+obs passed). Tokens include
+# crosshair, plumb_line, green_dot, red_dot (+ aliases). ``plumb_line`` selects the blue segment style.
+depth_plumb_layers: []
+# If true, planar/two-axis use gripper merge-base **0** (hold per robosuite incremental gripper).
+# Verb/coords prompts do the same. (Not qpos — there is no static qpos→action inverse.)
+vlm_eef_state_base: true
+
+# Results
+results_dir: "."
+results_json: ""
+no_results_json: false
+
+# VLM-side request controls (timeouts/tokens that come from the harness side, not the client backend)
+vlm_timeout: 60.0
+vlm_max_tokens: 2048

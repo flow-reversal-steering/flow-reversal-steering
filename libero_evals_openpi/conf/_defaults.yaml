@@ -1,0 +1,18 @@
+# Default experiment settings (merged into every conf unless overridden).
+debug: false
+headless: true
+chunk_steps: 5
+num_steps_wait: 10
+resize_size: 224
+delay_steps: 0
+split: 0
+total_splits: 1
+parallel_processes: 0
+parallel_id: 0
+seed: 1007
+use_init_states: true
+save_all_images: false
+prefix: ""
+run_id_note: null
+max_steps: null
+output_dir: outputs

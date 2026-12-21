@@ -1,0 +1,11 @@
+# UPSTREAM: pi05_droid_libero_fullfinetune on libero_spatial (trained on libero-90 only).
+# chunk_steps: env steps per replan; FRS decode horizon comes from policy (15 for arhan).
+type: vlm_eval
+base_policy: libero_90_expert
+expert_policy: null
+chunk_steps: 10
+task_conf:
+  libero_spatial:
+    task_ids: null
+vlm:
+  prompt_settings: andy_prompt_hint_action_amount_transfer

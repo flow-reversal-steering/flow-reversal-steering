@@ -1,0 +1,7 @@
+# Base eval: pi05_libero on libero_spatial (libero-not-90 split).
+type: base
+base_policy: libero_not_90_expert
+expert_policy: null
+task_conf:
+  libero_spatial:
+    task_ids: null

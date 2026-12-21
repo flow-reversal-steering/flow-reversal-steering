@@ -1,0 +1,29 @@
+When creating a venv for UV: do 
+export UV_PYTHON_INSTALL_DIR=/contained 
+^^ makes the default Python the one in contained
+
+# Activate uv Python venv
+source /home/will/Research/adaptive-cot/libero_evals_openpi/openpi/.venv/bin/activate
+parallel -j 10 python3 /home/will/Research/adaptive-cot/libero_evals_openpi/scripts/libero_dataset_builder/regenerate_libero_dataset.py \
+    --id {} --worldsize 10 --libero-task-suite libero_10 ::: {0..9}
+
+singularity exec  --nv --writable-tmpfs "/home/will/Research/adaptive-cot/libero_evals_openpi/libero_reverse_img" \
+    bash -c "source /contained/openpi/.venv/bin/activate && \
+    /contained/openpi/.venv/bin/python3 test_singularity_inference.py"
+
+singularity exec  --nv --writable "/home/will/Research/adaptive-cot/libero_evals_openpi/libero_reverse_img" \
+    bash -c "source /contained/openpi/.venv/bin/activate && \
+    /contained/openpi/.venv/bin/python3 test_singularity_inference.py"
+
+singularity build --writable libero_reverse_img.sif ./libero_reverse_img
+
+##############################################################################################################################
+
+# Cancel jobs
+scancel $(squeue -u $USER -o "%i %j" | awk '/test/ {print $1}')
+
+# Start SSH agent, add key
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+
+

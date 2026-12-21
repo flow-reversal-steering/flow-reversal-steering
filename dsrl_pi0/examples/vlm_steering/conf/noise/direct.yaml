@@ -1,0 +1,4 @@
+# Direct: VLM-parsed env action stepped as-is (no Pi0 noise mapping).
+# Pi0 may still be loaded for unguided rollout when use_base_only is true.
+mode: direct
+

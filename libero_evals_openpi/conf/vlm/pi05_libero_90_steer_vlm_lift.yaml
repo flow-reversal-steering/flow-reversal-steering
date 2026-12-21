@@ -1,0 +1,34 @@
+# LIBERO-90 tasks where base_policy_rate=0 and andyPromptTransfer-adaptiveMag > 0
+# (from tsv_task_90 selection; base fails, VLM transfer steering helps).
+type: vlm_eval
+base_policy: libero_90_expert
+expert_policy: null
+chunk_steps: 10
+prefix: libero_90_vlm_lift
+task_conf:
+  libero_90:
+    task_ids:
+      - 1
+      - 3
+      - 18
+      - 25
+      - 32
+      - 36
+      - 37
+      - 49
+      - 63
+      - 65
+      - 66
+      - 69
+      - 73
+      - 75
+      - 78
+      - 80
+      - 81
+      - 83
+      - 85
+vlm:
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10

@@ -1,0 +1,7 @@
+# Base eval: pi05_droid_libero_fullfinetune expert on libero_90.
+type: base
+base_policy: libero_90_expert
+expert_policy: null
+task_conf:
+  libero_90:
+    task_ids: null

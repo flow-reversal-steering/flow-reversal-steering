@@ -1,0 +1,19 @@
+# Example registry for ``gemini_eval_http_ui`` multi-benchmark eval.
+# Copy to e.g. ``manual_eval_registry.yaml`` at repo root and set paths to your manual logs.
+#
+# ``root``: base directory for relative ``sessions`` paths (default: OPENPI_ROOT).
+# Each session folder must contain ``images/``, ``steering_events.jsonl``, ``run_meta.json``.
+
+version: 1
+root: "."
+
+benchmarks:
+  - id: manual_inversion_libero90
+    label: "Manual steering (example — edit paths)"
+    sessions:
+      - manual_inversion/58
+      - manual_inversion/1
+  - id: manual_plumb_green
+    label: "Second benchmark (optional)"
+    sessions:
+      - manual/58

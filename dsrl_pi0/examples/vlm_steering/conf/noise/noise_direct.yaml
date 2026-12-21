@@ -1,0 +1,6 @@
+# Map a unit direction to the first 3 features of Pi0 initial noise, then run a single ``infer``.
+# See ``vlm_steering_core.steering_direction_to_pi0_initial_noise``.
+mode: noise_direct
+direction_scale: 1.0
+horizon: 50
+noise_dim: 32

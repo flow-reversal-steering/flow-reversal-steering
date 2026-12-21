@@ -1,0 +1,19 @@
+type: vlm_eval
+base_policy: libero_90_only_expert
+expert_policy: null
+chunk_steps: 10
+num_trials_per_task: 50
+prefix: full_goal_vlm
+task_conf:
+  libero_goal:
+    task_ids: null
+vlm:
+  model_preset: gemini_er2
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10
+  steering_method: frs
+  best_of_n_num_samples: 16
+  partial_noise_t: 0.5
+  partial_noise_num_steps: 5

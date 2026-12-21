@@ -1,0 +1,5 @@
+# Two-axis (ax1 / ax2 strings with ``none`` sentinel) prompt — see ``vlm_client/prompts/two_axis.py``.
+name: two_axis
+response_type: two_axis_packaged
+steer_scale: 0.5
+invert_vlm_steering: false

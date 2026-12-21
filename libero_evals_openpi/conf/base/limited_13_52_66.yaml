@@ -1,0 +1,13 @@
+# Limited base π₀.₅ eval on three LIBERO-90 tasks chosen from paper/website:
+# 13 easy-split website demo, 52 paper DSRL highlight, 66 website + VLM-lift.
+type: base
+debug: true
+headless: true
+base_policy: libero_90_expert
+expert_policy: null
+chunk_steps: 10
+num_trials_per_task: 3
+prefix: limited_base_13_52_66
+task_conf:
+  libero_90:
+    task_ids: [13, 52, 66]

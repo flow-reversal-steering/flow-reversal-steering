@@ -1,0 +1,22 @@
+type: dsrl_residual
+base_policy: libero_90_expert
+expert_policy: null
+seed: 42
+prefix: full_hard_residual
+task_conf:
+  libero_90:
+    task_ids: [1, 3, 18, 25, 36, 37, 49, 63, 69, 78]
+dsrl:
+  query_freq: 10
+  resize_image: 84
+  batch_size: 16
+  start_online_updates: 1000
+  multi_grad_step: 10
+  max_steps: 250000
+  eval_interval: 50000
+  eval_episodes: 50
+  beta: 0.1
+  tanh_distribution: 0
+  action_magnitude: 0.5
+  wandb_project: frs_full_hard_residual
+  exp_dir: logs_full_hard_residual

@@ -1,0 +1,9 @@
+type: base
+base_policy: libero_90_expert
+expert_policy: null
+chunk_steps: 10
+num_trials_per_task: 50
+prefix: full_easy15_base
+task_conf:
+  libero_90:
+    task_ids: [13, 31, 35, 41, 43, 44, 49, 52, 69, 73, 74, 75, 78, 79, 81]

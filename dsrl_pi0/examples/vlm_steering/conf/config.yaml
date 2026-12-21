@@ -1,0 +1,31 @@
+# Top-level Hydra config for ``vlm_steering`` scripts (see ``vlm_steering/run.py``).
+#
+# Defaults are composed from the per-group YAMLs below; override on the CLI like:
+#   uv run python -m examples.vlm_steering.run script=displayed client=openai_compatible \
+#     prompt=planar noise=direct script.task_id=58 client.model=Qwen/Qwen3-VL-8B-Instruct
+#
+# Required selection: ``script`` decides which entrypoint runs (``displayed`` or ``interactive``).
+
+defaults:
+  - _self_
+  - script: displayed
+  - environment: libero
+  - policy: pi05_libero
+  - image: default
+  - client: openai_compatible
+  - prompt: planar
+  - noise: direct
+  - runtime_env: default
+
+# Globals that don't belong to a single group.
+seed: 0
+action_dim: ${environment.libero_env_action_dim}
+
+# How to interpret the first 3 action dimensions when *scoring* predicted motion against the VLM
+# steering direction (``coord_opt``, ``best_of_n``): ``delta`` = per-step EE deltas (LIBERO / typical
+# Pi0); ``absolute`` = world-frame EE positions so displacement is ``pos[t] - eef_now``.  OpenPI Pi0
+# on LIBERO is trained with **delta** actions; use ``delta`` unless your checkpoint uses absolute
+# EE targets.  Modes that do not score chunks (``direct``, ``noise_direct``) ignore this;  
+# ``noise_inversion`` currently builds a **delta** synthetic chunk only—do not set ``absolute`` there
+# without extending ``steering_inversion.py``.
+action_representation: delta

@@ -1,0 +1,31 @@
+# Vanilla online DSRL on libero_90 (pi05_libero / libero-not-90 expert).
+# Evaluates only at training end (eval_interval == max_steps); no mid-run eval schedule.
+#
+#   uv run python libero_evals_openpi/launcher/run_dsrl_vanilla.py \
+#     --conf libero_evals_openpi/conf/dsrl/libero_90_vanilla_terminal_eval.yaml \
+#     --override "task_conf.libero_90.task_ids=[37]"
+type: dsrl_vanilla
+base_policy: libero_not_90_expert
+expert_policy: null
+seed: 42
+chunk_steps: 10
+prefix: dsrl_vanilla_terminal
+task_conf:
+  libero_90:
+    task_ids: [37]
+dsrl:
+  max_steps: 600000
+  eval_interval: 600000
+  checkpoint_interval: 600000
+  log_interval: 500
+  eval_episodes: 15
+  query_freq: 10
+  delay: 10
+  start_online_updates: 1000
+  multi_grad_step: 10
+  batch_size: 16
+  resize_image: 84
+  use_eval_interval_schedule: false
+  exploration_outcome_window: 50
+  wandb_project: dsrl_vanilla_terminal_eval
+  exp_dir: logs_dsrl_vanilla_terminal_eval

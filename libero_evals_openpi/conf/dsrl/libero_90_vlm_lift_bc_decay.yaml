@@ -1,0 +1,33 @@
+# VLM-lift FRS cold-start (same as libero_90_vlm_lift.yaml), then DSRL with decaying Phase-4 BC.
+#
+# Phase 1: FRS+VLM steering (min 1 trial, stop after first success, max 100).
+# Phase 4: bc_weight=1.0, halved after each exploration success (not Phase-2 DSBC).
+type: dsrl_vlm
+base_policy: libero_90_expert
+expert_policy: null
+seed: 42
+chunk_steps: 10
+prefix: dsrl_libero90_vlm_lift_bc_decay
+task_conf:
+  libero_90:
+    task_ids: [1]
+vlm:
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10
+  save_steering_traj: true
+dsrl:
+  steering_min_trials: 1
+  steering_max_trials: 100
+  phase1_omit_failures_from_rl_buffer: false
+  query_freq: 10
+  start_online_updates: 1000
+  max_steps: 600000
+  dsbc_steps: 0
+  critic_warmup_steps: 0
+  bc_mode: success
+  bc_weight: 1.0
+  bc_weight_decay_halve_on_exploration_success: true
+  wandb_project: dsrl_phase4_bc_decay_halve
+  exp_dir: logs_dsrl_phase4_bc_decay_halve

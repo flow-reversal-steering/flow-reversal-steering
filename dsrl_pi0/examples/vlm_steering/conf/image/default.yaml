@@ -1,0 +1,3 @@
+# Image pipeline (see ``_common/image_pipeline.py``).
+vlm_rgb_size: 224
+resize_image: 64

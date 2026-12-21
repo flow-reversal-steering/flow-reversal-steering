@@ -1,0 +1,14 @@
+# Coordinate-optimize Gaussian noise per env step using FD against a 3D EEF direction.
+# See ``noise_steering/steering_gradient_steps.infer_pi0_coordinate_optimize_noise``.
+#
+# pre_final_noise_std: σ. Two coupled uses (one scalar, same as legacy ``k`` in code):
+#   1) Default size of each normalized noise-gradient step:  step = (1 − σ) / (2 * ||grad||)  when
+#      ``step_length`` is not passed in Python.
+#   2) If σ > 0, after the FD iterations we add  ``noise += N(0, σ)``  (i.i.d. per entry) to the
+#      optimized (1, H, D) noise tensor, then run one final ``infer``.
+mode: coord_opt
+pre_final_noise_std: 0.0
+fd_delta: 0.05
+max_iters: 2
+score_num_steps: 5
+# action_representation: optional override; default is top-level ``conf/config.yaml:action_representation``.

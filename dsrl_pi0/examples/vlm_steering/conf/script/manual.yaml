@@ -1,0 +1,57 @@
+# Human-typed steering (stdin) on the same 224px preview as VLM runs; ``scripts/manual_steering_libero.run``.
+# No VLM server required. Parsing uses ``make_vlm_response_envelope`` + ``parse_vlm_steering_envelope``
+# (same path as ``interactive_steering_libero`` for the selected ``prompt``).
+entry: manual_steering_libero
+
+camera_resolution: 256
+wait_steps: 20
+steps_per_accept: 5
+# Stop after this many **completed** episodes (env ``done``). ``0`` or negative = unlimited.
+max_episodes: 1
+# Total env steps cap (optional). ``0`` = unlimited. Checked in addition to ``max_episodes``.
+# Default 400: hard stop after this many ``env.step`` calls (enforced within each accept chunk).
+max_steps: 400
+preview_png: ""
+
+# Multi-view preview presets (your preferred workflow): save multiple images per step/action instead
+# of looping a single display setting. With >1 entry, extra PNGs per frame (``_s0``, ``_s1``, …); the live
+# OpenCV window still uses the first preset when HighGUI works. Judgement prompt: terminal r / d = reset / discard.
+manual_display_settings:
+  - []
+  - [plumb_line]
+  - [green_dot]
+  - [green_dot, red_dot]
+
+vlm_timeout: 60.0
+vlm_max_tokens: 2048
+
+# Keep empty when using ``manual_display_settings`` to avoid ambiguity.
+depth_plumb_layers: []
+
+# With ``checkpoint_dir`` set, all-ignore parses and ``[s]`` skip advance the env using the first
+# ``steps_per_accept`` rows of Pi0 ``infer()`` (no repeated single action). Without a checkpoint,
+# all-ignore / skip use static hold (zeros + open grip) or no env step on skip.
+#
+# Pi0 **noise** shaping (optional): same ``noise`` group as displayed (default ``noise=direct``).
+# Example: ``noise=noise_inversion`` — parsed direction → ``infer_pi0_steering_via_inverted_noise``,
+# then the first ``steps_per_accept`` rows drive the env (requires ``checkpoint_dir``).
+no_steer_action_mode: hold
+# Same Pi0 defaults as ``conf/script/displayed.yaml`` (used by ``shell/run_displayed_task58.sh``).
+checkpoint_config: ${policy.openpi_config}
+checkpoint_dir: gs://openpi-assets/checkpoints/pi05_libero
+policy_host: localhost
+policy_port: 8000
+
+# If true, gripper merge-base is **0** (hold); other ``-1`` dims use zeros. Verb/coords: same.
+vlm_eef_state_base: true
+
+autoplay: false
+
+# When true, each parsed steering + judgement writes ``images/*.png`` and appends ``steering_events.jsonl``
+# under ``manual_steering_log_dir`` (directory must exist or be creatable; required if recording is on).
+record_manual_steering: false
+manual_steering_log_dir: ""
+
+# Stack LIBERO wrist (224px, Pi0-style preproc) under third-person in the live preview only;
+# with ``record_manual_steering``, logged frames are ``..._third.png`` and ``..._wrist.png`` (not stacked).
+manual_include_wrist_camera: true

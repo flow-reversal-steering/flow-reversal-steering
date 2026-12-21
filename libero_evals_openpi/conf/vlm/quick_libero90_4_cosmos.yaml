@@ -1,0 +1,21 @@
+# Example local-harness eval on the same four LIBERO-90 tasks.
+# Cosmos Reason 2 is one OpenAI-compatible harness, not a required backend.
+type: vlm_eval
+debug: false
+headless: true
+base_policy: libero_90_expert
+expert_policy: null
+chunk_steps: 10
+num_trials_per_task: 50
+prefix: quick_cosmos_libero90_4
+task_conf:
+  libero_90:
+    task_ids: [13, 31, 35, 52]
+vlm:
+  model_preset: cosmos_reason2_8b
+  openai_base_url: http://127.0.0.1:8000/v1
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10
+  dump_prompts: false

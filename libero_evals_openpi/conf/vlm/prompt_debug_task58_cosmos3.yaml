@@ -1,0 +1,29 @@
+# Prompt-debug task 58 with Cosmos3-Nano Reasoner (vLLM) + OpenCV/Xserv live view.
+#
+# Terminal A (GPU 1) — reasoner only (~16–17 GB):
+#   bash libero_evals_openpi/scripts/serve_vlm_vllm.sh cosmos3
+#
+# Terminal B (GPU 0 + DISPLAY):
+#   export OPENPI_ROOT=/path/to/openpi DISPLAY=:0
+#   bash libero_evals_openpi/scripts/run_prompt_debug_task58.sh cosmos3
+#
+# If serving via NIM instead of vLLM, override:
+#   --override vlm.openai_model=nvidia/cosmos3-nano-reasoner
+type: vlm_eval
+debug: true
+headless: false
+base_policy: libero_90_expert
+expert_policy: null
+chunk_steps: 10
+prefix: vlm_prompt_debug_task58_cosmos3
+task_conf:
+  libero_90:
+    task_ids: [58]
+vlm:
+  model_preset: cosmos3
+  openai_base_url: http://127.0.0.1:8000/v1
+  dump_prompts: true
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10

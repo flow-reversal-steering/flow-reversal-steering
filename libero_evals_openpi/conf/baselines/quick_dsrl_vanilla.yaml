@@ -1,0 +1,23 @@
+type: dsrl_vanilla
+base_policy: libero_90_expert
+expert_policy: null
+seed: 42
+chunk_steps: 10
+prefix: quick_dsrl_vanilla
+task_conf:
+  libero_90:
+    task_ids: [13, 31, 35, 52]
+dsrl:
+  query_freq: 10
+  resize_image: 84
+  batch_size: 16
+  start_online_updates: 1000
+  multi_grad_step: 20
+  max_steps: 200000
+  eval_interval: 50000
+  eval_episodes: 50
+  beta: 0.005
+  tanh_distribution: 1
+  clip: 5.0
+  wandb_project: frs_quick_dsrl_vanilla
+  exp_dir: logs_quick_dsrl_vanilla

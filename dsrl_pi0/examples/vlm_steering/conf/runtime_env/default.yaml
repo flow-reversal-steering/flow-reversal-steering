@@ -1,0 +1,5 @@
+# MuJoCo / JAX runtime env (informational; the shell scripts export these).
+display: ":0"
+mujoco_gl: egl
+pyopengl_platform: egl
+xla_python_client_preallocate: "false"

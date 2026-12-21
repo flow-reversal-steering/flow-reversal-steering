@@ -1,0 +1,33 @@
+# Debug: same hyperparameters as easy.yaml; only 2 tasks from the paper easy split.
+#
+#   uv run python libero_evals_openpi/launcher/run_dsrl_vlm_steering.py \
+#     --conf libero_evals_openpi/conf/dsrl/easy_debug.yaml
+type: dsrl_vlm
+debug: true
+base_policy: libero_90_expert
+expert_policy: null
+seed: 42
+chunk_steps: 10
+prefix: dsrl_easy_debug
+task_conf:
+  libero_90:
+    # First two of paper easy list: 13, 31, 35, 41, 43, 44, 49, 52, 69, 73, 74, 75, 78, 79, 81
+    task_ids: [13, 31]
+vlm:
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10
+  save_steering_traj: true
+dsrl:
+  steering_min_trials: 10
+  steering_max_trials: 20
+  query_freq: 10
+  start_online_updates: 1000
+  max_steps: 600000
+  dsbc_steps: 0
+  critic_warmup_steps: 0
+  bc_weight: 1.0
+  bc_mode: success
+  wandb_project: frs_dsrl_easy_debug
+  exp_dir: logs_frs_dsrl_easy_debug

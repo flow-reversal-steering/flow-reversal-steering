@@ -1,0 +1,5 @@
+# Same behavior as legacy ``prompt=verb_coords``; see ``vlm_client/prompts/verb_coords.py``.
+name: verb_coords_one_stage
+response_type: planar_direction_packaged
+steer_scale: 0.5
+invert_vlm_steering: false

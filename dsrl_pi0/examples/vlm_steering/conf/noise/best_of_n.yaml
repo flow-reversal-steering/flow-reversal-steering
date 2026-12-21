@@ -1,0 +1,10 @@
+# Best-of-N noise sampling scored against the VLM direction. Currently exposed by
+# ``noise_steering/steering_best_of_n`` but not wired into displayed/interactive harnesses;
+# kept here so that wiring it is a one-line change.
+mode: best_of_n
+n_seeds: 16
+noise_scale: 1.0
+score_num_steps: 5
+# action_representation: optional override; default is top-level ``conf/config.yaml:action_representation``.
+horizon: 50
+noise_dim: 32

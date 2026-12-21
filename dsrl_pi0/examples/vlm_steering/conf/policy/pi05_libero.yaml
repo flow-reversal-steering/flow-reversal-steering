@@ -1,0 +1,2 @@
+# Pi0.5 policy registration name (resolved by ``openpi.training.config.get_config``).
+openpi_config: pi05_libero

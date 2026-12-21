@@ -1,0 +1,5 @@
+# LIBERO environment — task_id is the most commonly overridden value.
+env: libero
+benchmark_name: libero_90
+task_id: 1
+libero_env_action_dim: 7

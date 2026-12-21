@@ -1,0 +1,14 @@
+# VLM steering — verb/coords (single template)
+
+Registry keys ``verb_coords`` and ``verb_coords_one_stage`` both use ``verb_coords.py``.
+
+## Response
+
+Last line: JSON only, e.g. ``{"verb": "manipulate"}`` or ``{"verb": "move", "coords": [x,y]}`` with x,y in {-1,0,1}.
+Parser: ``verb_coords_dict_to_unit_vector`` in ``examples.vlm_steering.core`` (same envelope as planar: ``planar_direction_packaged``).
+
+## Task line
+
+``build_prompt`` substitutes the LIBERO task string into ``The task is: "<escaped>"``. If no task text, uses ``The task is unspecified.``
+
+The template sentinel ``__TASK__`` (constant ``verb_coords.TASK_PLACEHOLDER``) is expanded by ``expand_task_placeholder(template, task_description)``. Gemini / Qwen eval HTTP UIs call ``session_context.task_description_from_session_dir(session_dir)`` once per session (``run_meta.json`` fields ``task_language`` / ``task_description`` / ``language_goal``, else LIBERO lookup from ``benchmark`` + ``task_id``) before expanding view ``{layer|text}`` placeholders.

@@ -1,0 +1,37 @@
+# Quick DSRL + FRS on the four checked tasks. Paper easy hyperparameters (App. E.3.1).
+type: dsrl_vlm
+base_policy: libero_90_expert
+expert_policy: null
+seed: 42
+chunk_steps: 10
+prefix: quick_dsrl_frs
+task_conf:
+  libero_90:
+    task_ids: [13, 31, 35, 52]
+vlm:
+  model_preset: gemini_er2
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10
+  save_steering_traj: true
+dsrl:
+  steering_min_trials: 10
+  steering_max_trials: 20
+  query_freq: 10
+  resize_image: 84
+  batch_size: 16
+  start_online_updates: 1000
+  multi_grad_step: 20
+  max_steps: 200000
+  eval_interval: 50000
+  eval_episodes: 50
+  dsbc_steps: 0
+  critic_warmup_steps: 0
+  bc_weight: 1.0
+  bc_mode: success
+  beta: 0.005
+  tanh_distribution: 1
+  clip: 5.0
+  wandb_project: frs_quick_dsrl
+  exp_dir: logs_quick_dsrl_frs

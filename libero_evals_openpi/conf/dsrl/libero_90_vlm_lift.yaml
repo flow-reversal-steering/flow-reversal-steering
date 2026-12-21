@@ -1,0 +1,32 @@
+# DSRL + FRS VLM cold-start on the libero_90 VLM-lift task set.
+# Task IDs match conf/vlm/pi05_libero_90_steer_vlm_lift.yaml.
+#
+# Phase 1: min 1 trial, stop after first success, max 100 trials.
+# Cold-start buffer: outputs/dsrl_frs_coldstart/libero_90_t<task_id>/coldstart_trajectories.pkl
+type: dsrl_vlm
+base_policy: libero_90_expert
+expert_policy: null
+seed: 42
+chunk_steps: 10
+prefix: dsrl_libero90_vlm_lift
+task_conf:
+  libero_90:
+    task_ids: [1]
+vlm:
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10
+  save_steering_traj: true
+dsrl:
+  steering_min_trials: 1
+  steering_max_trials: 100
+  phase1_omit_failures_from_rl_buffer: false
+  query_freq: 10
+  start_online_updates: 1000
+  max_steps: 600000
+  dsbc_steps: 0
+  critic_warmup_steps: 0
+  bc_weight: 0.0
+  wandb_project: dsrl_libero90_vlm_lift
+  exp_dir: logs_dsrl_libero90_vlm_lift

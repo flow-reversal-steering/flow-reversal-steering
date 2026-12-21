@@ -1,0 +1,15 @@
+# Zero-shot base π₀.₅ (no steering) on paper DSRL easy 15-task LIBERO-90 split.
+#
+# Task IDs: 13, 31, 35, 41, 43, 44, 49, 52, 69, 73, 74, 75, 78, 79, 81
+#
+#   uv run python libero_evals_openpi/launcher/run_eval.py \
+#     --conf libero_evals_openpi/conf/base/easy_15_zero_shot.yaml
+type: base
+base_policy: libero_90_expert
+expert_policy: null
+chunk_steps: 10
+num_trials_per_task: 20
+prefix: pi05_easy15_zeroshot
+task_conf:
+  libero_90:
+    task_ids: [13, 31, 35, 41, 43, 44, 49, 52, 69, 73, 74, 75, 78, 79, 81]

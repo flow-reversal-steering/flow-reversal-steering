@@ -1,0 +1,36 @@
+# Hard-split DSRL + FRS (App. E.3.2): one FRS success, KL-DSRL, 250k steps.
+type: dsrl_vlm
+base_policy: libero_90_expert
+expert_policy: null
+seed: 42
+chunk_steps: 10
+prefix: full_hard_dsrl_frs
+task_conf:
+  libero_90:
+    task_ids: [1, 3, 18, 25, 36, 37, 49, 63, 69, 78]
+vlm:
+  model_preset: gemini_er2
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10
+  save_steering_traj: true
+dsrl:
+  steering_min_trials: 1
+  steering_max_trials: 100
+  query_freq: 10
+  resize_image: 84
+  batch_size: 16
+  start_online_updates: 1000
+  multi_grad_step: 10
+  max_steps: 250000
+  eval_interval: 50000
+  eval_episodes: 50
+  bc_weight: 1.0
+  bc_mode: success
+  bc_weight_decay_halve_on_exploration_success: true
+  beta: 0.1
+  tanh_distribution: 0
+  clip: 1.0
+  wandb_project: frs_full_hard_dsrl
+  exp_dir: logs_full_hard_dsrl_frs

@@ -1,0 +1,32 @@
+# Interactive (human-in-the-loop) LIBERO harness; consumed by ``scripts/interactive_steering_libero.run``.
+entry: interactive_steering_libero
+
+camera_resolution: 256
+wait_steps: 20
+steps_per_accept: 5
+preview_png: ""
+
+vlm_timeout: 60.0
+vlm_max_tokens: 2048
+
+# Depth plumb on the 224px preview (non-empty token list). See ``conf/script/displayed.yaml``.
+depth_plumb_layers: []
+# Behavior when parsed steering is all-ignore / invalid:
+# - hold: zero-delta/open-grip hold (legacy)
+# - base_policy: sample unguided Pi0 base policy action (requires checkpoint_dir)
+no_steer_action_mode: hold
+# Optional Pi0 checkpoint for ``no_steer_action_mode=base_policy``.
+checkpoint_config: pi05_libero
+checkpoint_dir: gs://openpi-assets/checkpoints/pi05_libero
+policy_host: localhost
+policy_port: 8000
+
+# Verb/coords use gripper **0** hold merge-base; true = same for planar/two-axis.
+vlm_eef_state_base: false
+
+# Autoplay: auto-accept parsed actions; OpenCV preview keys q=quit, r=reset episode (requires GUI window).
+autoplay: false
+
+# Verb/coords only: after a real VLM ``manipulate`` / ``grasp`` parse, run this many env chunks
+# (each chunk = ``steps_per_accept`` steps) before querying the VLM again. Default 1 = re-query every chunk.
+manipulate_chunk_length: 1

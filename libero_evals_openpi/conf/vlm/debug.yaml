@@ -1,0 +1,33 @@
+﻿# Debug smoke test: 2 tasks from each zero-shot VLM FRS section (paper App. E.1).
+# Sections: Spatial, Object, Goal (full suites in paper), plus 2 from the 62-task
+# libero_90 hard subset (base <=40% success).
+#
+# debug=true => 3 trials per task (vs 50 in production).
+#
+# Hardware: one NVIDIA A6000 or L40S (IRIS).
+#
+#   export OPENPI_ROOT=/path/to/flow-reversal-steering
+#   export GEMINI_API_KEY=...
+#   uv run python libero_evals_openpi/launcher/run_eval.py \
+#     --conf libero_evals_openpi/conf/vlm/debug.yaml
+type: vlm_eval
+debug: true
+base_policy: libero_90_expert
+expert_policy: null
+chunk_steps: 10
+prefix: vlm_debug_2_per_section
+task_conf:
+  libero_spatial:
+    task_ids: [0, 1]
+  libero_object:
+    task_ids: [0, 1]
+  libero_goal:
+    task_ids: [0, 1]
+  libero_90:
+    # First two of the paper 62-task zero-shot hard subset
+    task_ids: [0, 1]
+vlm:
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10

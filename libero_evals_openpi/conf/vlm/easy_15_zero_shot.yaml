@@ -1,0 +1,23 @@
+# Zero-shot VLM + FRS steering on paper DSRL easy 15-task LIBERO-90 split.
+#
+# Task IDs: 13, 31, 35, 41, 43, 44, 49, 52, 69, 73, 74, 75, 78, 79, 81
+#
+# Requires GEMINI_API_KEY (default vlm backend: Gemini ER 2).
+#
+#   uv run python libero_evals_openpi/launcher/run_eval.py \
+#     --conf libero_evals_openpi/conf/vlm/easy_15_zero_shot.yaml
+type: vlm_eval
+base_policy: libero_90_expert
+expert_policy: null
+chunk_steps: 10
+num_trials_per_task: 20
+prefix: pi05_easy15_vlm_steer
+task_conf:
+  libero_90:
+    task_ids: [13, 31, 35, 41, 43, 44, 49, 52, 69, 73, 74, 75, 78, 79, 81]
+vlm:
+  model_preset: gemini_er2
+  prompt_settings: andy_prompt_hint_action_amount_transfer
+  cardinal_magnitude: less_more_0.5-1.0
+  steering_action_strategy: use_unnormalized_vector_relative
+  chunk_steps: 10
