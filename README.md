@@ -2,6 +2,8 @@
 
 Official code for [Improving Robotic Generalist Policies via Flow Reversal Steering](https://arxiv.org/abs/2606.13675) (Tang et al., 2026).
 
+For issues, open an issue or direct correspondence to andyyt2@cs.stanford.edu
+
 FRS steers flow-matching policies (π₀ / π₀.₅) by reversing coarse reference actions through the flow model to recover latent noises, then denoising to improved actions. Use it for:
 
 - **Zero-shot VLM / human steering**
